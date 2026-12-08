@@ -8,7 +8,7 @@ Technical notes, list of tools, scripts and commands that are useful for assessi
 1.1 [Introduction](#11-INTRODUCTION)  
 1.2 [Main AWS services across IaaS, PaaS, and SaaS](#12-main-aws-services-across-iaas-paas-and-saas)  
 1.3 [AWS security best practices](#13-AWS-Security-Best-Practices)  
-1.4 [Key differences between the AWS Root User, IAM Users, Roles, Groups, and AWS Organizations](#14-key-differences-between-root-user-iam-user-iam-role-iam-group-and-aws-organization)  
+1.4 [Key AWS Identity Concepts: Root User, IAM Users, Groups, Roles, and Organizations](#14-key-aws-identity-concepts-root-user-iam-users-roles--groups-and-organizations)  
 1.5 [Cloud‑Native Application Protection Platforms (CNAPP)](#15-cloudnative-application-protection-platforms-cnapp)  
 1.6 [How to use the AWS CLI](#16-How-to-use-the-AWS-CLI)  
 1.7 [List of usefull AWS CLI commands](#17-List-of-usefull-AWS-CLI-commands)  
@@ -17,8 +17,8 @@ Technical notes, list of tools, scripts and commands that are useful for assessi
 
 ### II. AWS Security Audit  
 2.1. [AWS security assessment checklist (governance and technical levels)](#21-aws-security-assessment-checklist-governance-and-technical-levels)  
-2.2. [Assess the security configuration of an AWS cloud environment using AWS security reports](#22-assess-the-security-configuration-of-an-aws-cloud-environment-using-aws-security-reports)  
-2.3. [Assess the security configuration of an AWS cloud environment using 3rd party audit tools](#23-assess-the-security-configuration-of-an-aws-cloud-environment-using-3rd-party-audit-tools)  
+2.2. [Assess the security posture of an AWS cloud environment using AWS security reports](#22-assess-the-security-posture-of-an-aws-cloud-environment-using-aws-security-reports)  
+2.3. [Assess the security posture of an AWS cloud environment using 3rd party audit tools](#23-assess-the-security-posture-of-an-aws-cloud-environment-using-3rd-party-audit-tools)  
      --- Tools: CloudSuite, Prowler, CloudSploit, Cloudsplaining  
 2.4. [Check for known privesc attack vectors in AWS](#24-check-for-known-privesc-attack-vectors-in-aws)  
      --- Discover privilege escalation paths across 10+ AWS services with the tool 'Heimdall'  
@@ -190,7 +190,7 @@ Balancer access logging, to gain visibility into events. Configure logs to flow 
 
 ────────────────────────────────
 
-#### 1.4. KEY DIFFERENCES BETWEEN ROOT USER, IAM USER, IAM ROLE, IAM GROUP, AND AWS ORGANIZATION
+#### 1.4. KEY AWS IDENTITY CONCEPTS: ROOT USER, IAM USERS, ROLES, GROUPS, AND ORGANIZATIONS
 
   - **Root User**
     - Root user = The account owner identity with unrestricted access to the AWS account, including all resources, billing settings, and account-level configurations.
@@ -202,7 +202,9 @@ Balancer access logging, to gain visibility into events. Configure logs to flow 
       - Closing the AWS account.
       - Restoring MFA access.
       - Managing certain billing and account-level features.
-    - Security Best Practices: enable MFA on the root account immediately, create an admin IAM user for administrative tasks and DO NOT use the root account (lock away the root credentials and use them only when required).
+    - Security Best Practices:
+      - Enable MFA on the root account immediately,
+      - Create an admin IAM user for administrative tasks and DO NOT use the root account (lock away the root credentials and use them only when required).
   
   - **IAM User**
     - User = A long-term identity within an AWS account with credentials such as a console password or access keys.
@@ -210,7 +212,11 @@ Balancer access logging, to gain visibility into events. Configure logs to flow 
     - Users are for humans or applications, roles are for delegation and cross‑account access, and groups are for permission management.
     - Can be part of groups, roles, and policies.
     - Used for everyday operations such as: Managing EC2, S3, RDS, Lambda, ..., deploying applications, admin tasks (if granted)
-    - Security Best Practices: Prefer IAM Identity Center and federation for human access, Prefer IAM roles and temporary credentials over long-term access keys, Enable MFA, Apply least-privilege permissions.
+    - Security Best Practices:
+      - Prefer IAM Identity Center and federation for human access,
+      - Prefer IAM roles and temporary credentials over long-term access keys,
+      - Enable MFA,
+      - Apply least-privilege permissions.
 
   - **IAM Role**
     - Role = An AWS identity that provides temporary security credentials when assumed through AWS STS (Security Token Service).
@@ -220,7 +226,11 @@ Balancer access logging, to gain visibility into events. Configure logs to flow 
     - Uses permission policies to define what the role can do.
     - Provides temporary credentials that automatically expire.
     - Roles are commonly used by AWS services (EC2, Lambda, etc.) to access other AWS resources securely.
-    - Security Best Practices: Prefer roles over long-term access keys, Restrict trust policies to authorized principals, Apply least-privilege permissions, Use MFA where appropriate.
+    - Security Best Practices:
+      - Prefer roles over long-term access keys,
+      - Restrict trust policies to authorized principals,
+      - Apply least-privilege permissions,
+      - Use MFA where appropriate.
 
   - **IAM Group**
     - Group = A container for IAM users that allows administrators to assign permissions to multiple users at once.
@@ -230,7 +240,10 @@ Balancer access logging, to gain visibility into events. Configure logs to flow 
     - Permissions are assigned through policies attached to the group.
     - Groups cannot contain other groups (no nesting).
     - Cannot be used directly by AWS services.
-    - Security Best Practices: Organize users according to job responsibilities, Apply least-privilege permissions, Avoid granting unnecessary administrator access.
+    - Security Best Practices:
+      - Organize users according to job responsibilities,
+      - Apply least-privilege permissions,
+      - Avoid granting unnecessary administrator access.
     
   - **IAM Users vs. IAM Roles — Key Differences**
     - Credential Type
@@ -703,11 +716,11 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
 
 ────────────────────────────────
 
-#### 2.2. ASSESS THE SECURITY CONFIGURATION OF AN AWS CLOUD ENVIRONMENT USING AWS SECURITY REPORTS
+#### 2.2. ASSESS THE SECURITY POSTURE OF AN AWS CLOUD ENVIRONMENT USING AWS SECURITY REPORTS
 
 ##### 2.2.1 AWS SECURITY HUB
 
-- Use AWS Security Hub CSPM to evaluate AWS resources against the AWS Foundational Security Best Practices (FSBP) and identifies deviations.
+- Use the AWS Security Hub (CSPM) to evaluate resources against the AWS Foundational Security Best Practices (FSBP) and identifies deviations.
   - https://docs.aws.amazon.com/securityhub/latest/userguide/fsbp-standard.html
     
 - The AWS Foundational Security Best Practices (FSBP) contain security controls covering several domains:
@@ -1231,6 +1244,7 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
     - AWS account.
     - Finding status.
 
+- Note: Amazon Inspector is available with AWS Basic Support and has separate service charges based on the resources scanned and usage.
 
 ##### 2.2.5 AWS IAM ACCESS ANALYZER
 
@@ -1268,12 +1282,19 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
     - Which user, role, or external account has access?
     - What permissions are granted?
     - Is the access required for business operations?
-
+  
+- Note: Although no paid support plan is required, some IAM Access Analyzer features have separate usage charges.
+  - External access analysis => Free
+  - Internal access analysis => Charged
+  - Unused access analysis => Charged
+  - Basic policy validation => Free
+  - Custom policy checks => Charged
+  - Policy generation => Free
 
 ────────────────────────────────
 
 
-#### 2.3. ASSESS THE SECURITY CONFIGURATION OF AN AWS CLOUD ENVIRONMENT USING 3rd PARTY AUDIT TOOLS
+#### 2.3. ASSESS THE SECURITY POSTURE OF AN AWS CLOUD ENVIRONMENT USING 3rd PARTY AUDIT TOOLS
 
 - Use audit tools and scripts to evaluate the security posture of an AWS cloud environment and identify potential misconfigurations across key services such as IAM, EC2, S3, Lambda, VPC, CloudTrail, etc.
 - Minimum Roles & Privileges for AWS Security Audit Tools (General Guidance)
