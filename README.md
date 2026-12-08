@@ -17,9 +17,10 @@ Technical notes, list of tools, scripts and commands that are useful for assessi
 
 ### II. AWS Security Audit  
 2.1. [AWS security assessment checklist (governance and technical levels)](#21-aws-security-assessment-checklist-governance-and-technical-levels)  
-2.2. [Assess the security configuration of an AWS account using audit tools](#22-assess-the-security-configuration-of-an-aws-account-using-audit-tools)  
+2.2. [Assess the security configuration of an AWS cloud environment using AWS security reports](#22-assess-the-security-configuration-of-an-aws-cloud-environment-using-aws-security-reports)  
+2.3. [Assess the security configuration of an AWS cloud environment using 3rd party audit tools](#23-assess-the-security-configuration-of-an-aws--cloud-environment-using-3rd-party-audit-tools)  
      --- Tools: CloudSuite, Prowler, CloudSploit, Cloudsplaining  
-2.3. [Check for known privesc attack vectors in AWS](#23-check-for-known-privesc-attack-vectors-in-aws)  
+2.4. [Check for known privesc attack vectors in AWS](#24-check-for-known-privesc-attack-vectors-in-aws)  
      --- Discover privilege escalation paths across 10+ AWS services with the tool 'Heimdall'  
      --- Examples of known privesc attack vectors in AWS (IAM, Lambda, Glue, CodeStar)  
 
@@ -662,11 +663,12 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
 
 ────────────────────────────────
 
-#### 2.2. ASSESS THE SECURITY CONFIGURATION OF AN AWS CLOUD ENVIRONMENT USING AWS SECUITY REPORTS
+#### 2.2. ASSESS THE SECURITY CONFIGURATION OF AN AWS CLOUD ENVIRONMENT USING AWS SECURITY REPORTS
 
 - **AWS Security Hub and the AWS Foundational Security Best Practices (FSBP)**
 
 - AWS Security Hub CSPM automatically evaluates your resources against FSBP controls and identifies deviations from AWS security best practices.
+  - https://docs.aws.amazon.com/securityhub/latest/userguide/fsbp-standard.html
 - The AWS Foundational Security Best Practices (FSBP) contain security controls covering several domains:
   - IAM (Identity and Access Management)
   - Logging and monitoring
@@ -689,10 +691,406 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
 
 > Direct access: https://console.aws.amazon.com/securityhub/
 
+- Note: With an AWS Basic Support (no additional support subscription) You can:
+  - Enable Security Hub CSPM.Activate FSBP.
+  - Configure AWS Config.
+  - Review security findings.
+  - Identify non-compliant AWS resources.
+  - Track remediation.
 
+- AWS Capability and Required AWS Support plan
+  - AWS Security Hub CSPM - No paid support plan required
+  - AWS Foundational Security Best Practices (FSBP) = No paid support plan required
+  - AWS Config = No paid support plan required
+  - Security Hub CSPM findings and compliance dashboard = No paid support plan required
+  - Viewing Security Hub CSPM findings inside Trusted Advisor = Business Support+, Enterprise Support or Unified Operations
+
+- AWS Foundational Security Best Practices - Account, API, infrastructure, logging and compute security
+
+| Security domain | Control ID | AWS security best practice |
+|---|---|---|
+| Account | Account.1 | Security contact information should be provided for an AWS account |
+| ACM | ACM.1 | Imported and ACM-issued certificates should be renewed after a specified time period |
+| ACM | ACM.2 | RSA certificates managed by ACM should use a key length of at least 2,048 bits |
+| API Gateway | APIGateway.1 | API Gateway REST and WebSocket API execution logging should be enabled |
+| API Gateway | APIGateway.2 | API Gateway REST API stages should be configured to use SSL certificates for backend authentication |
+| API Gateway | APIGateway.3 | API Gateway REST API stages should have AWS X-Ray tracing enabled |
+| API Gateway | APIGateway.4 | API Gateway should be associated with a WAF Web ACL |
+| API Gateway | APIGateway.5 | API Gateway REST API cache data should be encrypted at rest |
+| API Gateway | APIGateway.8 | API Gateway routes should specify an authorization type |
+| API Gateway | APIGateway.9 | Access logging should be configured for API Gateway V2 stages |
+| API Gateway | APIGateway.10 | API Gateway V2 integrations should use HTTPS for private connections |
+| API Gateway | APIGateway.11 | API Gateway domain names should use recommended security policies |
+| AppSync | AppSync.2 | AWS AppSync should have field-level logging enabled |
+| AppSync | AppSync.5 | AWS AppSync GraphQL APIs should not be authenticated with API keys |
+| Athena | Athena.4 | Athena workgroups should have logging enabled |
+| Auto Scaling | AutoScaling.1 | Auto Scaling groups associated with a load balancer should use ELB health checks |
+| Auto Scaling | AutoScaling.2 | Amazon EC2 Auto Scaling groups should cover multiple Availability Zones |
+| Auto Scaling | AutoScaling.3 | Auto Scaling group launch configurations should configure EC2 instances to require IMDSv2 |
+| Auto Scaling | Autoscaling.5 | Amazon EC2 instances launched using Auto Scaling group launch configurations should not have public IP addresses |
+| Auto Scaling | AutoScaling.6 | Auto Scaling groups should use multiple instance types in multiple Availability Zones |
+| Auto Scaling | AutoScaling.9 | Amazon EC2 Auto Scaling groups should use Amazon EC2 launch templates |
+| AWS Backup | Backup.1 | AWS Backup recovery points should be encrypted at rest |
+| Bedrock AgentCore | BedrockAgentCore.1 | Bedrock AgentCore runtimes should be configured with VPC network mode |
+| Bedrock AgentCore | BedrockAgentCore.2 | Bedrock AgentCore Gateways should require authorization for inbound requests |
+| Bedrock AgentCore | BedrockAgentCore.5 | Bedrock AgentCore custom browsers should not use public network mode |
+| Bedrock AgentCore | BedrockAgentCore.6 | Bedrock AgentCore custom browsers should have session recording enabled |
+| Bedrock AgentCore | BedrockAgentCore.7 | Bedrock AgentCore custom code interpreters should use a private network configuration |
+| CloudFormation | CloudFormation.3 | CloudFormation stacks should have termination protection enabled |
+| CloudFormation | CloudFormation.4 | CloudFormation stacks should have associated service roles |
+| CloudFront | CloudFront.1 | CloudFront distributions should have a default root object configured |
+| CloudFront | CloudFront.3 | CloudFront distributions should require encryption in transit |
+| CloudFront | CloudFront.4 | CloudFront distributions should have origin failover configured |
+| CloudFront | CloudFront.5 | CloudFront distributions should have logging enabled |
+| CloudFront | CloudFront.6 | CloudFront distributions should have WAF enabled |
+| CloudFront | CloudFront.7 | CloudFront distributions should use custom SSL/TLS certificates |
+| CloudFront | CloudFront.8 | CloudFront distributions should use SNI to serve HTTPS requests |
+| CloudFront | CloudFront.9 | CloudFront distributions should encrypt traffic to custom origins |
+| CloudFront | CloudFront.10 | CloudFront distributions should not use deprecated SSL protocols between edge locations and custom origins |
+| CloudFront | CloudFront.12 | CloudFront distributions should not point to non-existent S3 origins |
+| CloudFront | CloudFront.13 | CloudFront distributions should use origin access control |
+| CloudFront | CloudFront.15 | CloudFront distributions should use the recommended TLS security policy |
+| CloudFront | CloudFront.16 | CloudFront distributions should use origin access control for Lambda function URL origins |
+| CloudFront | CloudFront.17 | CloudFront distributions should use trusted key groups for signed URLs and cookies |
+| CloudTrail | CloudTrail.1 | CloudTrail should be enabled and configured with at least one multi-Region trail that includes read and write management events |
+| CloudTrail | CloudTrail.2 | CloudTrail should have encryption at rest enabled |
+| CloudTrail | CloudTrail.4 | CloudTrail log file validation should be enabled |
+| CloudTrail | CloudTrail.5 | CloudTrail trails should be integrated with Amazon CloudWatch Logs |
+| CodeBuild | CodeBuild.1 | CodeBuild Bitbucket source repository URLs should not contain sensitive credentials |
+| CodeBuild | CodeBuild.2 | CodeBuild project environment variables should not contain clear text credentials |
+| CodeBuild | CodeBuild.3 | CodeBuild S3 logs should be encrypted |
+| CodeBuild | CodeBuild.4 | CodeBuild project environments should have a logging AWS configuration |
+| CodeBuild | CodeBuild.7 | CodeBuild report group exports should be encrypted at rest |
+| Cognito | Cognito.2 | Cognito identity pools should not allow unauthenticated identities |
+| Cognito | Cognito.3 | Password policies for Cognito user pools should have strong configurations |
+| Cognito | Cognito.4 | Cognito user pools should have threat protection activated with full function enforcement mode for custom authentication |
+| Cognito | Cognito.5 | MFA should be enabled for Cognito user pools |
+| Cognito | Cognito.6 | Cognito user pools should have deletion protection enabled |
+| AWS Config | Config.1 | AWS Config should be enabled and use the service-linked role for resource recording |
+| Amazon Connect | Connect.2 | Connect Customer instances should have CloudWatch logging enabled |
+| Data Firehose | DataFirehose.1 | Firehose delivery streams should be encrypted at rest |
+| DataSync | DataSync.1 | DataSync tasks should have logging enabled |
+| Database Migration Service | DMS.1 | DMS replication instances should not be public |
+| Database Migration Service | DMS.6 | DMS replication instances should have automatic minor version upgrade enabled |
+| Database Migration Service | DMS.7 | DMS replication tasks for the target database should have logging enabled |
+| Database Migration Service | DMS.8 | DMS replication tasks for the source database should have logging enabled |
+| Database Migration Service | DMS.9 | DMS endpoints should use SSL |
+| Database Migration Service | DMS.10 | DMS endpoints for Neptune databases should have IAM authorization enabled |
+| Database Migration Service | DMS.11 | DMS endpoints for MongoDB should have an authentication mechanism enabled |
+| Database Migration Service | DMS.12 | DMS endpoints for Redis OSS should have TLS enabled |
+| Database Migration Service | DMS.13 | DMS replication instances should be configured to use multiple Availability Zones |
+| DocumentDB | DocumentDB.1 | Amazon DocumentDB clusters should be encrypted at rest |
+| DocumentDB | DocumentDB.2 | Amazon DocumentDB clusters should have an adequate backup retention period |
+| DocumentDB | DocumentDB.3 | Amazon DocumentDB manual cluster snapshots should not be public |
+| DocumentDB | DocumentDB.4 | Amazon DocumentDB clusters should publish audit logs to CloudWatch Logs |
+| DocumentDB | DocumentDB.5 | Amazon DocumentDB clusters should have deletion protection enabled |
+| DocumentDB | DocumentDB.6 | Amazon DocumentDB clusters should be encrypted in transit |
+| DynamoDB | DynamoDB.1 | DynamoDB tables should automatically scale capacity with demand |
+| DynamoDB | DynamoDB.2 | DynamoDB tables should have point-in-time recovery enabled |
+| DynamoDB | DynamoDB.3 | DynamoDB Accelerator clusters should be encrypted at rest |
+| DynamoDB | DynamoDB.6 | DynamoDB tables should have deletion protection enabled |
+| DynamoDB | DynamoDB.7 | DynamoDB Accelerator clusters should be encrypted in transit |
+
+- AWS Foundational Security Best Practices - EC2, network, containers, storage and database security
+
+| Security domain | Control ID | AWS security best practice |
+|---|---|---|
+| EC2 | EC2.1 | Amazon EBS snapshots should not be configured to be publicly restorable |
+| EC2 | EC2.2 | VPC default security groups should not allow inbound or outbound traffic |
+| EC2 | EC2.3 | Attached Amazon EBS volumes should be encrypted at rest |
+| EC2 | EC2.4 | Stopped EC2 instances should be removed after a specified time period |
+| EC2 | EC2.6 | VPC flow logging should be enabled in all VPCs |
+| EC2 | EC2.7 | EBS default encryption should be enabled |
+| EC2 | EC2.8 | EC2 instances should use Instance Metadata Service Version 2 (IMDSv2) |
+| EC2 | EC2.9 | Amazon EC2 instances should not have a public IPv4 address |
+| EC2 | EC2.10 | Amazon EC2 should be configured to use VPC endpoints that are created for the Amazon EC2 service |
+| EC2 | EC2.15 | Amazon EC2 subnets should not automatically assign public IP addresses |
+| EC2 | EC2.16 | Unused Network Access Control Lists should be removed |
+| EC2 | EC2.17 | Amazon EC2 instances should not use multiple ENIs |
+| EC2 | EC2.18 | Security groups should only allow unrestricted incoming traffic for authorized ports |
+| EC2 | EC2.19 | Security groups should not allow unrestricted access to ports with high risk |
+| EC2 | EC2.20 | Both VPN tunnels for an AWS Site-to-Site VPN connection should be up |
+| EC2 | EC2.21 | Network ACLs should not allow ingress from 0.0.0.0/0 to port 22 or port 3389 |
+| EC2 | EC2.23 | Amazon EC2 Transit Gateways should not automatically accept VPC attachment requests |
+| EC2 | EC2.24 | Amazon EC2 paravirtual instance types should not be used |
+| EC2 | EC2.25 | Amazon EC2 launch templates should not assign public IPs to network interfaces |
+| EC2 | EC2.51 | EC2 Client VPN endpoints should have client connection logging enabled |
+| EC2 | EC2.55 | VPCs should be configured with an interface endpoint for ECR API |
+| EC2 | EC2.56 | VPCs should be configured with an interface endpoint for Docker Registry |
+| EC2 | EC2.57 | VPCs should be configured with an interface endpoint for Systems Manager |
+| EC2 | EC2.58 | VPCs should be configured with an interface endpoint for Systems Manager Incident Manager Contacts |
+| EC2 | EC2.60 | VPCs should be configured with an interface endpoint for Systems Manager Incident Manager |
+| EC2 | EC2.170 | EC2 launch templates should use Instance Metadata Service Version 2 (IMDSv2) |
+| EC2 | EC2.171 | EC2 VPN connections should have logging enabled |
+| EC2 | EC2.172 | EC2 VPC Block Public Access settings should block internet gateway traffic |
+| EC2 | EC2.173 | EC2 Spot Fleet requests with launch parameters should enable encryption for attached EBS volumes |
+| EC2 | EC2.180 | EC2 network interfaces should have source/destination checking enabled |
+| EC2 | EC2.181 | EC2 launch templates should enable encryption for attached EBS volumes |
+| EC2 | EC2.182 | Block public access settings should be enabled for Amazon EBS snapshots |
+| EC2 | EC2.183 | EC2 VPN connections should use IKEv2 protocol |
+| ECR | ECR.1 | ECR private repositories should have image scanning configured |
+| ECR | ECR.2 | ECR private repositories should have tag immutability configured |
+| ECR | ECR.3 | ECR repositories should have at least one lifecycle policy configured |
+| ECS | ECS.2 | ECS services should not have public IP addresses assigned to them automatically |
+| ECS | ECS.3 | ECS task definitions should not share the host's process namespace |
+| ECS | ECS.4 | ECS containers should run as non-privileged |
+| ECS | ECS.5 | ECS task definitions should configure containers to be limited to read-only access to root filesystems |
+| ECS | ECS.8 | Secrets should not be passed as container environment variables |
+| ECS | ECS.9 | ECS task definitions should have a logging configuration |
+| ECS | ECS.10 | ECS Fargate services should run on the latest Fargate platform version |
+| ECS | ECS.12 | ECS clusters should use Container Insights |
+| ECS | ECS.16 | ECS task sets should not automatically assign public IP addresses |
+| ECS | ECS.18 | ECS task definitions should use in-transit encryption for EFS volumes |
+| ECS | ECS.19 | ECS capacity providers should have managed termination protection enabled |
+| ECS | ECS.20 | ECS task definitions should configure non-root users in Linux container definitions |
+| ECS | ECS.21 | ECS task definitions should configure non-administrator users in Windows container definitions |
+| EFS | EFS.1 | Elastic File System should be configured to encrypt file data at rest using AWS KMS |
+| EFS | EFS.2 | Amazon EFS volumes should be in backup plans |
+| EFS | EFS.3 | EFS access points should enforce a root directory |
+| EFS | EFS.4 | EFS access points should enforce a user identity |
+| EFS | EFS.7 | EFS file systems should have automatic backups enabled |
+| EFS | EFS.8 | EFS file systems should be encrypted at rest |
+| EKS | EKS.1 | EKS cluster endpoints should not be publicly accessible |
+| EKS | EKS.2 | EKS clusters should run on a supported Kubernetes version |
+| EKS | EKS.8 | EKS clusters should have audit logging enabled |
+| EKS | EKS.9 | EKS node groups should run on a supported Kubernetes version |
+| ElastiCache | ElastiCache.1 | ElastiCache Redis OSS clusters should have automatic backups enabled |
+| ElastiCache | ElastiCache.2 | ElastiCache clusters should have automatic minor version upgrades enabled |
+| ElastiCache | ElastiCache.3 | ElastiCache replication groups should have automatic failover enabled |
+| ElastiCache | ElastiCache.4 | ElastiCache replication groups should be encrypted at rest |
+| ElastiCache | ElastiCache.5 | ElastiCache replication groups should be encrypted in transit |
+| ElastiCache | ElastiCache.6 | ElastiCache Redis OSS replication groups of earlier versions should have Redis OSS AUTH enabled |
+| ElastiCache | ElastiCache.7 | ElastiCache clusters should not use the default subnet group |
+| Elastic Beanstalk | ElasticBeanstalk.1 | Elastic Beanstalk environments should have enhanced health reporting enabled |
+| Elastic Beanstalk | ElasticBeanstalk.2 | Elastic Beanstalk managed platform updates should be enabled |
+| Elastic Beanstalk | ElasticBeanstalk.3 | Elastic Beanstalk should stream logs to CloudWatch |
+| Elastic Load Balancing | ELB.1 | Application Load Balancer should be configured to redirect all HTTP requests to HTTPS |
+| Elastic Load Balancing | ELB.2 | Classic Load Balancers with SSL/HTTPS listeners should use a certificate provided by AWS Certificate Manager |
+| Elastic Load Balancing | ELB.3 | Classic Load Balancer listeners should be configured with HTTPS or TLS termination |
+| Elastic Load Balancing | ELB.4 | Application Load Balancer should be configured to drop invalid HTTP headers |
+| Elastic Load Balancing | ELB.5 | Application and Classic Load Balancers logging should be enabled |
+| Elastic Load Balancing | ELB.6 | Application, Gateway, and Network Load Balancers should have deletion protection enabled |
+| Elastic Load Balancing | ELB.7 | Classic Load Balancers should have connection draining enabled |
+| Elastic Load Balancing | ELB.8 | Classic Load Balancers with SSL listeners should use a predefined security policy that has strong AWS configuration |
+| Elastic Load Balancing | ELB.9 | Classic Load Balancers should have cross-zone load balancing enabled |
+| Elastic Load Balancing | ELB.10 | Classic Load Balancer should span multiple Availability Zones |
+| Elastic Load Balancing | ELB.12 | Application Load Balancer should be configured with defensive or strictest desync mitigation mode |
+| Elastic Load Balancing | ELB.13 | Application, Network and Gateway Load Balancers should span multiple Availability Zones |
+| Elastic Load Balancing | ELB.14 | Classic Load Balancer should be configured with defensive or strictest desync mitigation mode |
+| Elastic Load Balancing | ELB.17 | Application and Network Load Balancers with listeners should use recommended security policies |
+| Elastic Load Balancing | ELB.18 | Application and Network Load Balancer listeners should use secure protocols to encrypt data in transit |
+| Elastic Load Balancing | ELB.21 | Application and Network Load Balancer target groups should use encrypted health check protocols |
+| Elastic Load Balancing | ELB.22 | ELB target groups should use encrypted transport protocols |
+| EMR | EMR.1 | Amazon EMR cluster primary nodes should not have public IP addresses |
+| EMR | EMR.2 | Amazon EMR block public access setting should be enabled |
+| EMR | EMR.3 | Amazon EMR security configurations should be encrypted at rest |
+| EMR | EMR.4 | Amazon EMR security configurations should be encrypted in transit |
+| Elasticsearch | ES.1 | Elasticsearch domains should have encryption at rest enabled |
+| Elasticsearch | ES.2 | Elasticsearch domains should not be publicly accessible |
+| Elasticsearch | ES.3 | Elasticsearch domains should encrypt data sent between nodes |
+| Elasticsearch | ES.4 | Elasticsearch domain error logging to CloudWatch Logs should be enabled |
+| Elasticsearch | ES.5 | Elasticsearch domains should have audit logging enabled |
+| Elasticsearch | ES.6 | Elasticsearch domains should have at least three data nodes |
+| Elasticsearch | ES.7 | Elasticsearch domains should be configured with at least three dedicated master nodes |
+| Elasticsearch | ES.8 | Connections to Elasticsearch domains should be encrypted using the latest TLS security policy |
+| EventBridge | EventBridge.3 | EventBridge custom event buses should have a resource-based policy attached |
+| FSx | FSx.1 | FSx for OpenZFS file systems should be configured to copy tags to backups and volumes |
+| FSx | FSx.2 | FSx for Lustre file systems should be configured to copy tags to backups |
+| FSx | FSx.3 | FSx for OpenZFS file systems should be configured for Multi-AZ deployment |
+| FSx | FSx.4 | FSx for NetApp ONTAP file systems should be configured for Multi-AZ deployment |
+| FSx | FSx.5 | FSx for Windows File Server file systems should be configured for Multi-AZ deployment |
+| Glue | Glue.3 | AWS Glue machine learning transforms should be encrypted at rest |
+| Glue | Glue.4 | AWS Glue Spark jobs should run on supported versions of AWS Glue |
+
+- AWS Foundational Security Best Practices - Identity, threat detection, encryption, databases, data protection and application security
+
+| Security domain | Trusted Security Control ID | What it checks / security objective |
+|---|---|---|
+| GuardDuty | GuardDuty.1 | GuardDuty should be enabled |
+| GuardDuty | GuardDuty.5 | GuardDuty EKS Audit Log Monitoring should be enabled |
+| GuardDuty | GuardDuty.6 | GuardDuty Lambda Protection should be enabled |
+| GuardDuty | GuardDuty.7 | GuardDuty EKS Runtime Monitoring should be enabled |
+| GuardDuty | GuardDuty.8 | GuardDuty Malware Protection for EC2 should be enabled |
+| GuardDuty | GuardDuty.9 | GuardDuty RDS Protection should be enabled |
+| GuardDuty | GuardDuty.10 | GuardDuty S3 Protection should be enabled |
+| GuardDuty | GuardDuty.11 | GuardDuty Runtime Monitoring should be enabled |
+| GuardDuty | GuardDuty.12 | GuardDuty ECS Runtime Monitoring should be enabled |
+| GuardDuty | GuardDuty.13 | GuardDuty EC2 Runtime Monitoring should be enabled |
+| IAM | IAM.1 | IAM policies should not allow full administrative privileges using wildcard permissions |
+| IAM | IAM.2 | IAM users should not have IAM policies attached directly |
+| IAM | IAM.3 | IAM users' access keys should be rotated every 90 days or less |
+| IAM | IAM.4 | Root user access keys should not exist |
+| IAM | IAM.5 | MFA should be enabled for IAM users with console passwords |
+| IAM | IAM.6 | Hardware MFA should be enabled for the root user |
+| IAM | IAM.7 | IAM password policies should enforce strong passwords |
+| IAM | IAM.8 | Unused IAM user credentials should be removed |
+| IAM | IAM.21 | IAM customer managed policies should not allow wildcard actions for services |
+| Inspector | Inspector.1 | Amazon Inspector EC2 scanning should be enabled |
+| Inspector | Inspector.2 | Amazon Inspector ECR scanning should be enabled |
+| Inspector | Inspector.3 | Amazon Inspector Lambda code scanning should be enabled |
+| Inspector | Inspector.4 | Amazon Inspector Lambda standard scanning should be enabled |
+| Kinesis | Kinesis.1 | Kinesis streams should be encrypted at rest |
+| Kinesis | Kinesis.3 | Kinesis streams should have an adequate data retention period |
+| KMS | KMS.1 | IAM customer managed policies should not allow decryption actions on all KMS keys |
+| KMS | KMS.2 | IAM principals should not have inline policies allowing decryption actions on all KMS keys |
+| KMS | KMS.3 | AWS KMS keys should not be deleted unintentionally |
+| KMS | KMS.5 | KMS keys should not be publicly accessible |
+| Lambda | Lambda.1 | Lambda function policies should prohibit public access |
+| Lambda | Lambda.2 | Lambda functions should use supported runtimes |
+| Lambda | Lambda.5 | VPC Lambda functions should operate in multiple Availability Zones |
+| Macie | Macie.1 | Amazon Macie should be enabled |
+| Macie | Macie.2 | Macie automated sensitive data discovery should be enabled |
+| Amazon MQ | MQ.2 | ActiveMQ brokers should stream audit logs to CloudWatch |
+| Amazon MSK | MSK.1 | MSK clusters should encrypt traffic between broker nodes |
+| Amazon MSK | MSK.3 | MSK Connect connectors should encrypt data in transit |
+| Amazon MSK | MSK.4 | MSK clusters should have public access disabled |
+| Amazon MSK | MSK.5 | MSK connectors should have logging enabled |
+| Amazon MSK | MSK.6 | MSK clusters should disable unauthenticated access |
+| Neptune | Neptune.1 | Neptune DB clusters should be encrypted at rest |
+| Neptune | Neptune.2 | Neptune DB clusters should publish audit logs to CloudWatch Logs |
+| Neptune | Neptune.3 | Neptune DB cluster snapshots should not be public |
+| Neptune | Neptune.4 | Neptune DB clusters should have deletion protection enabled |
+| Neptune | Neptune.5 | Neptune DB clusters should have automated backups enabled |
+| Neptune | Neptune.6 | Neptune DB cluster snapshots should be encrypted at rest |
+| Neptune | Neptune.7 | Neptune DB clusters should have IAM database authentication enabled |
+| Neptune | Neptune.8 | Neptune DB clusters should be configured to copy tags to snapshots |
+| Network Firewall | NetworkFirewall.2 | Network Firewall logging should be enabled |
+| Network Firewall | NetworkFirewall.3 | Network Firewall policies should have at least one rule group associated |
+| Network Firewall | NetworkFirewall.4 | The default stateless action should be drop or forward for full packets |
+| Network Firewall | NetworkFirewall.5 | The default stateless action should be drop or forward for fragmented packets |
+| Network Firewall | NetworkFirewall.6 | Stateless Network Firewall rule groups should not be empty |
+| Network Firewall | NetworkFirewall.9 | Network Firewall firewalls should have deletion protection enabled |
+| Network Firewall | NetworkFirewall.10 | Network Firewall firewalls should have subnet change protection enabled |
+| OpenSearch | OpenSearch.1 | OpenSearch domains should have encryption at rest enabled |
+| OpenSearch | OpenSearch.2 | OpenSearch domains should not be publicly accessible |
+| OpenSearch | OpenSearch.3 | OpenSearch domains should encrypt data sent between nodes |
+| OpenSearch | OpenSearch.4 | OpenSearch domain error logging to CloudWatch Logs should be enabled |
+| OpenSearch | OpenSearch.5 | OpenSearch domains should have audit logging enabled |
+| OpenSearch | OpenSearch.6 | OpenSearch domains should have at least three data nodes |
+| OpenSearch | OpenSearch.7 | OpenSearch domains should have fine-grained access control enabled |
+| OpenSearch | OpenSearch.8 | Connections to OpenSearch domains should use the latest TLS security policy |
+| OpenSearch | OpenSearch.10 | OpenSearch domains should have the latest software update installed |
+| Private CA | PCA.1 | AWS Private CA root certificate authority should be disabled |
+| Route 53 | Route53.2 | Route 53 public hosted zones should log DNS queries |
+| RDS | RDS.1 | RDS snapshots should be private |
+| RDS | RDS.2 | RDS DB instances should prohibit public access |
+| RDS | RDS.3 | RDS DB instances should have encryption at rest enabled |
+| RDS | RDS.4 | RDS cluster and database snapshots should be encrypted at rest |
+| RDS | RDS.5 | RDS DB instances should be configured with multiple Availability Zones |
+| RDS | RDS.6 | Enhanced monitoring should be configured for RDS DB instances |
+| RDS | RDS.7 | RDS clusters should have deletion protection enabled |
+| RDS | RDS.8 | RDS DB instances should have deletion protection enabled |
+| RDS | RDS.9 | RDS DB instances should publish logs to CloudWatch Logs |
+| RDS | RDS.10 | IAM authentication should be configured for RDS instances |
+| RDS | RDS.11 | RDS instances should have automatic backups enabled |
+| RDS | RDS.12 | IAM authentication should be configured for RDS clusters |
+| RDS | RDS.13 | RDS automatic minor version upgrades should be enabled |
+| RDS | RDS.14 | Aurora DB clusters should have backtracking enabled |
+| RDS | RDS.15 | RDS DB clusters should be configured for multiple Availability Zones |
+| RDS | RDS.16 | Aurora DB clusters should copy tags to DB snapshots |
+| RDS | RDS.17 | RDS DB instances should copy tags to snapshots |
+| RDS | RDS.19 | RDS event subscriptions should cover critical cluster events |
+| RDS | RDS.20 | RDS event subscriptions should cover critical database instance events |
+| RDS | RDS.21 | RDS event subscriptions should cover critical parameter group events |
+| RDS | RDS.22 | RDS event subscriptions should cover critical security group events |
+| RDS | RDS.23 | RDS instances should not use a database engine default port |
+| RDS | RDS.24 | RDS database clusters should use a custom administrator username |
+| RDS | RDS.25 | RDS database instances should use a custom administrator username |
+| RDS | RDS.27 | RDS DB clusters should be encrypted at rest |
+| RDS | RDS.34 | Aurora MySQL DB clusters should publish audit logs to CloudWatch Logs |
+| RDS | RDS.35 | RDS DB clusters should have automatic minor version upgrades enabled |
+| RDS | RDS.36 | RDS for PostgreSQL DB instances should publish logs to CloudWatch Logs |
+| RDS | RDS.37 | Aurora PostgreSQL DB clusters should publish logs to CloudWatch Logs |
+| RDS | RDS.40 | RDS for SQL Server DB instances should publish logs to CloudWatch Logs |
+| RDS | RDS.41 | RDS for SQL Server DB instances should be encrypted in transit |
+| RDS | RDS.42 | RDS for MariaDB DB instances should publish logs to CloudWatch Logs |
+| RDS | RDS.43 | RDS DB proxies should require TLS encryption |
+| RDS | RDS.44 | RDS for MariaDB DB instances should be encrypted in transit |
+| RDS | RDS.45 | Aurora MySQL DB clusters should have audit logging enabled |
+| RDS | RDS.46 | RDS DB instances should not be deployed in public subnets with routes to internet gateways |
+| RDS | RDS.47 | RDS for PostgreSQL DB clusters should copy tags to DB snapshots |
+| RDS | RDS.48 | RDS for MySQL DB clusters should copy tags to DB snapshots |
+| RDS | RDS.50 | RDS DB clusters should have an adequate backup retention period |
+| RDS | RDS.51 | RDS global clusters should run on a supported Aurora MySQL version |
+| Redshift | Redshift.1 | Redshift clusters should prohibit public access |
+| Redshift | Redshift.2 | Connections to Redshift clusters should be encrypted in transit |
+| Redshift | Redshift.3 | Redshift clusters should have automatic snapshots enabled |
+| Redshift | Redshift.4 | Redshift clusters should have audit logging enabled |
+| Redshift | Redshift.6 | Redshift should have automatic upgrades to major versions enabled |
+| Redshift | Redshift.7 | Redshift clusters should use enhanced VPC routing |
+| Redshift | Redshift.8 | Redshift clusters should not use the default administrator username |
+| Redshift | Redshift.10 | Redshift clusters should be encrypted at rest |
+| Redshift | Redshift.15 | Redshift security groups should restrict ingress to authorized origins |
+| Redshift | Redshift.18 | Redshift clusters should have Multi-AZ deployments enabled |
+| Redshift Serverless | RedshiftServerless.1 | Redshift Serverless workgroups should use enhanced VPC routing |
+| Redshift Serverless | RedshiftServerless.2 | Connections to Redshift Serverless workgroups should require SSL |
+| Redshift Serverless | RedshiftServerless.3 | Redshift Serverless workgroups should prohibit public access |
+| Redshift Serverless | RedshiftServerless.5 | Redshift Serverless namespaces should not use the default administrator username |
+| Redshift Serverless | RedshiftServerless.6 | Redshift Serverless namespaces should export logs to CloudWatch Logs |
+| S3 | S3.1 | S3 buckets should have Block Public Access settings enabled |
+| S3 | S3.2 | S3 buckets should block public read access |
+| S3 | S3.3 | S3 buckets should block public write access |
+| S3 | S3.5 | S3 buckets should require requests to use TLS |
+| S3 | S3.6 | S3 bucket policies should restrict access from other AWS accounts |
+| S3 | S3.8 | S3 buckets should block public access |
+| S3 | S3.9 | S3 buckets should have server access logging enabled |
+| S3 | S3.12 | ACLs should not be used to manage user access to S3 buckets |
+| S3 | S3.13 | S3 buckets should have lifecycle configurations |
+| S3 | S3.19 | S3 access points should have Block Public Access settings enabled |
+| S3 | S3.24 | S3 Multi-Region Access Points should have Block Public Access settings enabled |
+| S3 | S3.25 | S3 directory buckets should have lifecycle configurations |
+| SageMaker | SageMaker.1 | SageMaker notebook instances should not have direct internet access |
+| SageMaker | SageMaker.2 | SageMaker notebook instances should be launched in a custom VPC |
+| SageMaker | SageMaker.3 | Users should not have root access to SageMaker notebook instances |
+| SageMaker | SageMaker.4 | SageMaker endpoint production variants should have an initial instance count greater than one |
+| SageMaker | SageMaker.5 | SageMaker models should have network isolation enabled |
+| SageMaker | SageMaker.8 | SageMaker notebook instances should run on supported platforms |
+| SageMaker | SageMaker.9 | SageMaker data quality jobs should have inter-container traffic encryption enabled |
+| SageMaker | SageMaker.10 | SageMaker model explainability jobs should have inter-container traffic encryption enabled |
+| SageMaker | SageMaker.11 | SageMaker data quality jobs should have network isolation enabled |
+| SageMaker | SageMaker.12 | SageMaker model bias jobs should have network isolation enabled |
+| SageMaker | SageMaker.13 | SageMaker model quality jobs should have inter-container traffic encryption enabled |
+| SageMaker | SageMaker.14 | SageMaker monitoring schedules should have network isolation enabled |
+| SageMaker | SageMaker.15 | SageMaker model bias jobs should have inter-container traffic encryption enabled |
+| SageMaker | SageMaker.16 | SageMaker models should use private registries in VPC for primary containers |
+| SageMaker | SageMaker.17 | SageMaker feature group offline stores should be encrypted with AWS KMS keys |
+| SageMaker | SageMaker.19 | SageMaker models should use private registries in VPC for multi-container inference pipelines |
+| SageMaker | SageMaker.20 | SageMaker model explainability jobs should have network isolation enabled |
+| SageMaker | SageMaker.22 | SageMaker monitoring schedules should have inter-container traffic encryption enabled |
+| SageMaker | SageMaker.25 | SageMaker model quality jobs should have network isolation enabled |
+| Secrets Manager | SecretsManager.1 | Secrets Manager secrets should have automatic rotation enabled |
+| Secrets Manager | SecretsManager.2 | Secrets Manager secrets configured with automatic rotation should rotate successfully |
+| Secrets Manager | SecretsManager.3 | Unused Secrets Manager secrets should be removed |
+| Secrets Manager | SecretsManager.4 | Secrets Manager secrets should be rotated within a specified number of days |
+| Service Catalog | ServiceCatalog.1 | Service Catalog portfolios should be shared within an AWS organization only |
+| SES | SES.3 | SES configuration sets should have TLS enabled for sending emails |
+| SNS | SNS.4 | SNS topic access policies should not allow public access |
+| SQS | SQS.1 | SQS queues should be encrypted at rest |
+| SQS | SQS.3 | SQS queue access policies should not allow public access |
+| Systems Manager | SSM.1 | EC2 instances should be managed by AWS Systems Manager |
+| Systems Manager | SSM.2 | EC2 instances should have compliant patch status after patch installation |
+| Systems Manager | SSM.3 | EC2 instances should have compliant association status |
+| Systems Manager | SSM.4 | SSM documents should not be public |
+| Systems Manager | SSM.6 | SSM Automation should have CloudWatch logging enabled |
+| Systems Manager | SSM.7 | SSM documents should have block public sharing enabled |
+| Step Functions | StepFunctions.1 | Step Functions state machines should have logging enabled |
+| Transfer Family | Transfer.2 | Transfer Family servers should not use FTP protocol |
+| Transfer Family | Transfer.3 | Transfer Family connectors should have logging enabled |
+| WAF | WAF.1 | AWS WAF Classic Global Web ACL logging should be enabled |
+| WAF | WAF.2 | AWS WAF Classic Regional rules should have at least one condition |
+| WAF | WAF.3 | AWS WAF Classic Regional rule groups should have at least one rule |
+| WAF | WAF.4 | AWS WAF Classic Regional web ACLs should have at least one rule or rule group |
+| WAF | WAF.6 | AWS WAF Classic global rules should have at least one condition |
+| WAF | WAF.7 | AWS WAF Classic global rule groups should have at least one rule |
+| WAF | WAF.8 | AWS WAF Classic global web ACLs should have at least one rule or rule group |
+| WAF | WAF.10 | AWS WAF web ACLs should have at least one rule or rule group |
+| WAF | WAF.12 | AWS WAF rules should have CloudWatch metrics enabled |
+| WorkSpaces | WorkSpaces.1 | WorkSpaces user volumes should be encrypted at rest |
+| WorkSpaces | WorkSpaces.2 | WorkSpaces root volumes should be encrypted at rest |
 
 - **AWS Trusted Advisor Security checks**
   
+- Complementary tool for security health checks and AWS best-practice recommendations.
 - The official AWS documentation currently lists 34 standalone Trusted Advisor Security checks (https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html)
 
 - How to find AWS Trusted Advisor
@@ -748,6 +1146,40 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
 | Identity & access management | Root User Access Key | Identifies access keys associated with the AWS root user. |
 | Network security | Security Groups – Specific Ports Unrestricted | Identifies security groups exposing specific sensitive ports to unrestricted internet access. |
 | Network security | Security Groups – Unrestricted Access | Identifies security groups allowing unrestricted network access. |
+
+
+- **AWS Config – Resource configuration and compliance**
+
+- AWS Config is useful to understand: What is deployed, how is it configured, what changed, when did it change, and does it comply with my own configuration policies?
+  
+- AWS config can be used for 5 main purposes during an audit:
+  - Resource inventory and configuration visibility
+    - AWS Config provides an inventory of supported AWS resources and their configurations.
+  - Configuration history and audit evidence
+    - AWS Config maintains configuration history for recorded resources.
+  - Configuration compliance against your own security policies
+    - AWS Config supports: AWS managed Config rules, Custom Config rules, Conformance Packs.
+  - Continuous configuration monitoring and drift detection
+    - AWS Config can detect when resources deviate from their expected configurations.
+  - Compliance reporting and evidence collection
+    - AWS Config Conformance Packs allow you to group configuration rules into a common compliance framework.
+
+
+- **Amazon Inspector – Vulnerability management**
+
+- Amazon Inspector continuously assesses supported workloads for vulnerabilities and exposure risks.
+  - It primarily evaluates:
+    - EC2 instances.
+    - Container images stored in Amazon ECR.
+    - AWS Lambda functions.
+  - Key features:
+    - Identifies known software vulnerabilities (CVEs).
+    - Detects software package vulnerabilities.
+    - Evaluates network reachability for supported resources.
+    - Prioritizes findings based on risk.
+    - Provides continuous vulnerability assessments.
+
+Example: Your EC2 instance runs an outdated software package containing a known critical vulnerability. Amazon Inspector identifies the vulnerability and reports it.
 
 ────────────────────────────────
 
@@ -1352,7 +1784,7 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
     ```
 
   
-#### 2.3. CHECK FOR KNOWN PRIVESC ATTACK VECTORS IN AWS
+#### 2.4. CHECK FOR KNOWN PRIVESC ATTACK VECTORS IN AWS
   
 - Usefull ressources:
   - https://github.com/RhinoSecurityLabs/AWS-IAM-Privilege-Escalation
@@ -1360,7 +1792,7 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
   - https://bishopfox.com/blog/5-privesc-attack-vectors-in-aws
   - https://bishopfox.com/blog/privilege-escalation-in-aws
 
-#### 2.3.1 Discover privilege escalation paths across 10+ AWS services with the tool 'Heimdall'
+#### 2.4.1 Discover privilege escalation paths across 10+ AWS services with the tool 'Heimdall'
 
 - [HEIMDALL](https://github.com/DenizParlak/heimdall) 
   - Heimdall is an AWS security scanner that discovers privilege escalation paths attackers could exploit to gain admin access.
@@ -1649,7 +2081,7 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
     <SNIP>
     ```
 
-#### 2.3.2 Examples of known privesc attack vectors in AWS (IAM, Lambda, Glue, CodeStar)
+#### 2.4.2 Examples of known privesc attack vectors in AWS (IAM, Lambda, Glue, CodeStar)
 
 ###### Privilege escalation - Abusing IAM permissions
 
