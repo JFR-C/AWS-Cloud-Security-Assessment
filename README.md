@@ -8,7 +8,7 @@ Technical notes, list of tools, scripts and commands that are useful for assessi
 1.1 [Introduction](#11-INTRODUCTION)  
 1.2 [Main AWS services across IaaS, PaaS, and SaaS](#12-main-aws-services-across-iaas-paas-and-saas)  
 1.3 [AWS security best practices](#13-AWS-Security-Best-Practices)  
-1.4 [Key differences between the AWS Root User, IAM Users, Roles, Groups, and AWS Organizations](#14-key-differences-between-root-user-iam-user-role-group-and-aws-organization)  
+1.4 [Key differences between the AWS Root User, IAM Users, Roles, Groups, and AWS Organizations](#14-key-differences-between-root-user-iam-user-iam-role-iam-group-and-aws-organization)  
 1.5 [Cloud‑Native Application Protection Platforms (CNAPP)](#15-cloudnative-application-protection-platforms-cnapp)  
 1.6 [How to use the AWS CLI](#16-How-to-use-the-AWS-CLI)  
 1.7 [List of usefull AWS CLI commands](#17-List-of-usefull-AWS-CLI-commands)  
@@ -190,7 +190,7 @@ Balancer access logging, to gain visibility into events. Configure logs to flow 
 
 ────────────────────────────────
 
-#### 1.4. KEY DIFFERENCES BETWEEN ROOT USER, IAM USER, IAM ROLE, IAM GROUP, AND AWS ORGANIZATIONS
+#### 1.4. KEY DIFFERENCES BETWEEN ROOT USER, IAM USER, IAM ROLE, IAM GROUP, AND AWS ORGANIZATION
 
   - **Root User**
     - Root user = The account owner identity with unrestricted access to the AWS account, including all resources, billing settings, and account-level configurations.
@@ -1250,25 +1250,24 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
   - Internal access analysis => Helps identify access paths within an organization or account.
   
 - Follow these steps when conducting an AWS security audit.
-  - 1. Enable IAM Access Analyzer
+  - Enable IAM Access Analyzer
     - Open AWS Console.
     - Search for IAM.
     - Select Access Analyzer.
     - Create an analyzer.
     - Select your AWS account or AWS Organization as the zone of trust.
-  - 2. Review security findings
+  - Review security findings
     - Navigate to the Findings section and identify:
     - Publicly accessible resources.
     - External AWS account access.
     - Unused IAM roles and permissions.
     - Unintended resource sharing.
-  - 3. Investigate identified risks
+  - Investigate identified risks
     - For each finding, check:
     - Which resource is exposed?
     - Which user, role, or external account has access?
     - What permissions are granted?
     - Is the access required for business operations?
-
 
 
 ────────────────────────────────
