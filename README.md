@@ -1896,7 +1896,7 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
   
 #### 2.4. CHECK FOR KNOWN PRIVESC ATTACK VECTORS IN AWS
   
-- Usefull ressources:
+- Usefull resources:
   - https://github.com/RhinoSecurityLabs/AWS-IAM-Privilege-Escalation
   - https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/
   - https://bishopfox.com/blog/5-privesc-attack-vectors-in-aws
@@ -2301,7 +2301,7 @@ Link - https://aws.amazon.com/pt/security/penetration-testing/
 
 #### 3.2. AWS PENTEST METHODOLOGY 
 
-#### 3.2.1. Usefull ressources
+#### 3.2.1. Usefull resources
   - https://hackingthe.cloud/aws/general-knowledge/aws_cli_tips_and_tricks/
   - https://github.com/swisskyrepo/InternalAllTheThings/tree/main/docs/cloud/aws
   - https://pentestbook.six2dez.com/enumeration/cloud/aws
