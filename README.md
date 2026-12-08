@@ -8,7 +8,7 @@ Technical notes, list of tools, scripts and commands that are useful for assessi
 1.1 [Introduction](#11-INTRODUCTION)  
 1.2 [Main AWS services across IaaS, PaaS, and SaaS](#12-main-aws-services-across-iaas-paas-and-saas)  
 1.3 [AWS security best practices](#13-AWS-Security-Best-Practices)  
-1.4 [Key differences between the AWS Root User, IAM Users, Roles, and Groups](#14-key-differences-between-root-user-iam-user-role-and-group)  
+1.4 [Key differences between the AWS Root User, IAM Users, Roles, Groups, and AWS Organizations](#14-key-differences-between-root-user-iam-user-role-group-and-aws-organization)  
 1.5 [Cloud‑Native Application Protection Platforms (CNAPP)](#15-cloudnative-application-protection-platforms-cnapp)  
 1.6 [How to use the AWS CLI](#16-How-to-use-the-AWS-CLI)  
 1.7 [List of usefull AWS CLI commands](#17-List-of-usefull-AWS-CLI-commands)  
@@ -190,31 +190,48 @@ Balancer access logging, to gain visibility into events. Configure logs to flow 
 
 ────────────────────────────────
 
-#### 1.4. KEY DIFFERENCES BETWEEN ROOT USER, IAM USER, ROLE, AND GROUP
+#### 1.4. KEY DIFFERENCES BETWEEN ROOT USER, IAM USER, IAM ROLE, IAM GROUP, AND AWS ORGANIZATIONS
 
   - **Root User**
-    - Root user = account owner with unlimited power (i.e., it has full, irreversible access to every AWS resource and billing setting).
+    - Root user = The account owner identity with unrestricted access to the AWS account, including all resources, billing settings, and account-level configurations.
     - Created automatically when the AWS account is created.
-    - Uses the email and password of the AWS account owner.
-    - Cannot be restricted by IAM policies.
-    - Should be used only for specific tasks such as: changing the AWS account settings, closing the AWS account, restoring MFA, managing certain billing features.
+    - Uses the email address and password associated with the AWS account.
+    - Cannot be restricted by IAM identity-based policies.
+    - Should be used only for specific tasks, such as:
+      - Changing AWS account settings.
+      - Closing the AWS account.
+      - Restoring MFA access.
+      - Managing certain billing and account-level features.
     - Security Best Practices: enable MFA on the root account immediately, create an admin IAM user for administrative tasks and DO NOT use the root account (lock away the root credentials and use them only when required).
-
+  
   - **IAM User**
-    - User = A long‑term identity with permanent credentials (password, access keys).
+    - User = A long-term identity within an AWS account with credentials such as a console password or access keys.
     - Users authenticate directly, while roles require AssumeRole to obtain temporary credentials.
     - Users are for humans or applications, roles are for delegation and cross‑account access, and groups are for permission management.
     - Can be part of groups, roles, and policies.
     - Used for everyday operations such as: Managing EC2, S3, RDS, Lambda, ..., deploying applications, admin tasks (if granted)
+    - Security Best Practices: Prefer IAM Identity Center and federation for human access, Prefer IAM roles and temporary credentials over long-term access keys, Enable MFA, Apply least-privilege permissions.
 
   - **IAM Role**
-    - Role = An identity that provides temporary credentials and must be assumed via STS; it has no password or access keys of its own.
+    - Role = An AWS identity that provides temporary security credentials when assumed through AWS STS (Security Token Service).
+    - Has no permanent password or access keys of its own.
+    - Must be assumed by an authorized user, application, AWS service, or external account.
+    - Uses a trust policy to define who or what can assume the role.
+    - Uses permission policies to define what the role can do.
+    - Provides temporary credentials that automatically expire.
     - Roles are commonly used by AWS services (EC2, Lambda, etc.) to access other AWS resources securely.
+    - Security Best Practices: Prefer roles over long-term access keys, Restrict trust policies to authorized principals, Apply least-privilege permissions, Use MFA where appropriate.
 
   - **IAM Group**
-    - A container for users that lets you assign permissions to many users at once; it is not an identity and cannot be assumed.
-    - Groups cannot contain other groups (no nesting), and they cannot be used by AWS services.
-
+    - Group = A container for IAM users that allows administrators to assign permissions to multiple users at once.
+    - Not an identity and cannot be assumed.
+    - Can contain multiple IAM users.
+    - Users can belong to multiple groups.
+    - Permissions are assigned through policies attached to the group.
+    - Groups cannot contain other groups (no nesting).
+    - Cannot be used directly by AWS services.
+    - Security Best Practices: Organize users according to job responsibilities, Apply least-privilege permissions, Avoid granting unnecessary administrator access.
+    
   - **IAM Users vs. IAM Roles — Key Differences**
     - Credential Type
       - IAM Users: Have long‑lived credentials — passwords and access keys that persist until manually rotated.
@@ -234,7 +251,29 @@ Balancer access logging, to gain visibility into events. Configure logs to flow 
     - Audit & Traceability
       - IAM Users: Actions are logged under the user’s identity.
       - IAM Roles: Actions are logged under the role, but CloudTrail shows who assumed the role, improving accountability.
-
+  
+  - **AWS Organizations**
+    - AWS Organizations = A service that allows you to centrally manage and govern multiple AWS accounts within a single organization.
+    - Allows you to create and manage multiple AWS accounts.
+    - Provides centralized billing and consolidated cost management.
+    - Organizes accounts into Organizational Units (OUs).
+    - Allows administrators to apply Service Control Policies (SCPs) to restrict the maximum permissions available to accounts.
+    - Supports centralized security and governance across multiple accounts.
+    - Integrates with AWS IAM Identity Center for centralized workforce access management.
+    - **Key Concepts:**
+      - **Management Account:** The primary account that manages the AWS Organization, including organizational policies and consolidated billing.
+      - **Member Account:** An AWS account belonging to the organization.
+      - **Organizational Unit (OU):** A logical container used to group accounts according to business functions or environments.
+      - **Service Control Policy (SCP):** A policy that defines the maximum available permissions for IAM users and roles in member accounts. It does not grant permissions by itself.
+      - **Consolidated Billing:** Combines billing across multiple AWS accounts into a single payment arrangement.
+    - **Security Best Practices:**
+      - Separate production, development, and security accounts.
+      - Apply SCPs to enforce organization-wide security restrictions.
+      - Enable MFA and centralized identity management.
+      - Use a dedicated security account for security monitoring.
+      - Centralize CloudTrail logging and security findings.
+      - Apply least-privilege access across all accounts.
+     
 ────────────────────────────────
 
 #### 1.5. CLOUD‑NATIVE APPLICATION PROTECTION PLATFORMS (CNAPP)
