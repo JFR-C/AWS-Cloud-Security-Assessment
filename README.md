@@ -99,6 +99,15 @@ These models differ in how much control the customer retains versus how much AWS
   | Amazon GuardDuty | A fully managed threat detection service that continuously monitors for malicious activity. |
   | ... | ... |
 
+**Focus on security**
+
+| AWS Service | Primary Purpose | Key Features | Remember |
+|---|---|---|---|
+| **AWS Config** | Track and evaluate AWS resource configurations. It notably evaluates your actual AWS resource configurations against defined security policies and provides evidence of compliance over time | Configuration history, change tracking, compliance rules, automated remediation | What changed? |
+| **AWS Trusted Advisor** | Provide AWS best-practice recommendations. It notably checks your AWS environment against AWS security best practices (34 security checks) and provides recommendations | Cost optimization, security, performance, fault tolerance, service limits | What can improve? |
+| **Amazon Inspector** | Identify software vulnerabilities and unintended network exposure | CVE detection, EC2 scanning, container image scanning, Lambda vulnerability assessment | What is vulnerable? |
+| **AWS Security Hub** |  Centralize, correlate, prioritize, and manage security findings across your AWS environment | Security posture management, findings aggregation, security standards, risk prioritization | What is my security posture? |
+
 ────────────────────────────────
 
 #### 1.3. AWS SECURITY BEST PRACTICES
@@ -501,7 +510,6 @@ Key Capabilities (from AWS documentation):
 
 A comprehensive checklist for evaluating the security posture of an AWS account across governance, identity, infrastructure, data protection, monitoring, and operations.
 
-
   ##### 2.1.1. Governance & Account Management
 
     ##### AWS Organizations & Account Structure
@@ -654,7 +662,97 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
 
 ────────────────────────────────
 
-#### 2.2. ASSESS THE SECURITY CONFIGURATION OF AN AWS ACCOUNT USING AUDIT TOOLS
+#### 2.2. ASSESS THE SECURITY CONFIGURATION OF AN AWS CLOUD ENVIRONMENT USING AWS SECUITY REPORTS
+
+- **AWS Security Hub and the AWS Foundational Security Best Practices (FSBP)**
+
+- AWS Security Hub CSPM automatically evaluates your resources against FSBP controls and identifies deviations from AWS security best practices.
+- The AWS Foundational Security Best Practices (FSBP) contain security controls covering several domains:
+  - IAM (Identity and Access Management)
+  - Logging and monitoring
+  - Data protection
+  - Network security
+  - Compute security
+  - Storage security
+  - Database security
+  - Application security
+  - Recovery and resilience
+
+- How to find AWS Foundational Security Best Practices (Security Hub → Security standards → AWS Foundational Security Best Practices)
+  - Sign in to the AWS Management Console.
+  - In the top search bar, type Security Hub.
+  - Select AWS Security Hub.
+  - Navigate to Security standards.
+  - Find AWS Foundational Security Best Practices v1.0.0.
+  - Enable the standard if it is not already enabled.
+  - Open the standard to review its security controls and compliance findings.
+
+> Direct access: https://console.aws.amazon.com/securityhub/
+
+
+
+- **AWS Trusted Advisor Security checks**
+  
+- The official AWS documentation currently lists 34 standalone Trusted Advisor Security checks (https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html)
+
+- How to find AWS Trusted Advisor
+  - Sign in to the AWS Management Console
+  - In the top search bar, type Trusted Advisor.
+  - Select Trusted Advisor from the search results.
+  - Open the Recommendations section.
+  - Select the Security category to view security-related checks and findings.
+ 
+- Important notes:
+  - Some checks are based on other AWS services. For example, the CloudWatch Log Group Retention Period check uses an AWS Config managed rule.
+  - When Security Hub CSPM is enabled, Trusted Advisor can additionally display supported AWS Foundational Security Best Practices findings. These are separate from the 34 standalone checks.
+  - Availability depends on your AWS Support plan. Basic Support provides only selected checks; broader access requires an eligible paid plan.
+    - Basic Support = 6 selected security checks
+    - Developer Support = 6 selected security checks
+    - Business Support+ = Full set of Trusted Advisor checks
+    - Enterprise Support = Full set of Trusted Advisor checks
+    - Unified Operations = Full set of Trusted Advisor checks     
+
+| Security domain | Trusted Advisor security check | What it checks / security objective |
+|---|---|---|
+| Network security | Application Load Balancer security group | Checks whether ALB security groups expose unnecessary ports or allow direct internet access to targets. |
+| Logging & monitoring | Amazon CloudWatch Log Group Retention Period | Checks whether CloudWatch log groups have a configured retention period meeting the required minimum. |
+| Vulnerability & patch management | Amazon EC2 instances with Microsoft SQL Server end of support | Identifies EC2 instances running SQL Server versions that have reached or are approaching end of support. |
+| Vulnerability & patch management | Amazon EC2 instances with Microsoft Windows Server end of support | Identifies EC2 instances running unsupported or soon-to-be-unsupported Windows Server versions. |
+| Vulnerability & patch management | Amazon EC2 instances with Ubuntu LTS end of standard support | Identifies EC2 instances running Ubuntu LTS versions that have reached or are approaching end of standard support. |
+| Data protection & encryption | Amazon EFS clients not using data-in-transit encryption | Identifies EFS clients mounting file systems without recommended TLS encryption. |
+| Data protection & encryption | Amazon EBS Public Snapshots | Identifies EBS snapshots that are publicly accessible. |
+| Data protection & encryption | Amazon RDS Aurora storage encryption is turned off | Identifies Aurora database resources without encryption at rest. |
+| Vulnerability & patch management | Amazon RDS engine minor version upgrade is required | Identifies RDS databases that are not running the latest recommended minor engine version, potentially missing security fixes. |
+| Data protection & encryption | Amazon RDS Public Snapshots | Identifies publicly accessible RDS database snapshots. |
+| Network security | Amazon RDS Security Group Access Risk | Identifies overly permissive database security group rules. |
+| Data protection & encryption | Amazon RDS storage encryption is turned off | Identifies RDS databases without encryption at rest. |
+| Network security | Amazon Route 53 mismatching CNAME records pointing directly to S3 buckets | Identifies potentially misconfigured DNS records pointing to S3 buckets. |
+| Email security | Amazon Route 53 MX Resource Record Sets and Sender Policy Framework | Identifies potential email authentication and SPF configuration issues. |
+| Data protection & encryption | Amazon S3 Bucket Permissions | Identifies S3 buckets with potentially insecure permissions or public access. |
+| Network security | Amazon VPC Peering Connections with DNS Resolution Disabled | Identifies VPC peering connections where DNS resolution is disabled. |
+| Network security | Application Load Balancer Target Groups Encrypted Protocol | Checks whether ALB target groups use encrypted communication protocols. |
+| Data protection & encryption | AWS Backup Vault Without Resource-based Policy to Prevent Deletion of Recovery Points | Identifies backup vaults without resource-based policies protecting recovery points against deletion. |
+| Logging & monitoring | AWS CloudTrail Management Event Logging | Checks whether CloudTrail management events are being logged. |
+| Vulnerability & patch management | AWS Lambda Functions Using Deprecated Runtimes | Identifies Lambda functions using deprecated runtime versions that may no longer receive security updates. |
+| Security governance | AWS Well-Architected high risk issues for security | Identifies high-risk security issues recorded during AWS Well-Architected reviews. |
+| Certificate management | CloudFront Custom SSL Certificates in the IAM Certificate Store | Identifies CloudFront custom SSL certificates stored in IAM rather than AWS Certificate Manager (ACM). |
+| Certificate management | CloudFront SSL Certificate on the Origin Server | Checks SSL certificate configuration on CloudFront origin servers. |
+| Network security | ELB Listener Security | Checks the security configuration of Elastic Load Balancer listeners. |
+| Network security | Classic Load Balancer Security Groups | Checks security group configurations associated with Classic Load Balancers. |
+| Identity & access management | Exposed Access Keys | Identifies AWS access keys that AWS has detected as exposed. |
+| Identity & access management | IAM Access Key Rotation | Identifies IAM access keys that have not been rotated according to recommended intervals. |
+| Identity & access management | IAM Access Analyzer External Access | Identifies external access to supported AWS resources through IAM Access Analyzer findings. |
+| Identity & access management | IAM Password Policy | Checks IAM account password policy settings. |
+| Identity & access management | IAM SAML 2.0 Identity Provider | Checks IAM SAML 2.0 identity provider configurations. |
+| Identity & access management | MFA on root account | Checks whether MFA is enabled for the AWS root user. |
+| Identity & access management | Root User Access Key | Identifies access keys associated with the AWS root user. |
+| Network security | Security Groups – Specific Ports Unrestricted | Identifies security groups exposing specific sensitive ports to unrestricted internet access. |
+| Network security | Security Groups – Unrestricted Access | Identifies security groups allowing unrestricted network access. |
+
+────────────────────────────────
+
+
+#### 2.3. ASSESS THE SECURITY CONFIGURATION OF AN AWS CLOUD ENVIRONMENT USING 3rd PARTY AUDIT TOOLS
 
 - Use audit tools and scripts to evaluate the security posture of an AWS cloud environment and identify potential misconfigurations across key services such as IAM, EC2, S3, Lambda, VPC, CloudTrail, etc.
 - Minimum Roles & Privileges for AWS Security Audit Tools (General Guidance)
