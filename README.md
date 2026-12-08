@@ -247,22 +247,22 @@ Balancer access logging, to gain visibility into events. Configure logs to flow 
     
   - **IAM Users vs. IAM Roles — Key Differences**
     - Credential Type
-      - IAM Users: Have long‑lived credentials — passwords and access keys that persist until manually rotated.
+      - IAM Users: Can have long-lived credentials, such as console passwords and programmatic access keys, which remain valid until rotated, deactivated, or deleted.
       - IAM Roles: Provide temporary credentials issued by STS that automatically expire, reducing risk if compromised.
     - Intended Use
-      - IAM Users: Designed for human access (admins, developers) who need console login or programmatic access.
-      - IAM Roles: Designed for AWS services, applications, and cross‑account access — not for direct login.
+      - IAM Users: Represent individual identities, typically humans or applications, that require long-term AWS credentials for console or programmatic access.
+      - IAM Roles: Provide temporary security credentials to trusted entities, including human users, AWS services, applications, and users or workloads from other AWS accounts (cross‑account access). Roles are assumed when access is needed.
     - How Access Is Granted
-      - IAM Users: Are directly assigned permissions via policies attached to the user or their groups.
-      - IAM Roles: Have no inherent permissions — they gain permissions only when someone or something assumes the role.
+      - IAM Users: Receive permissions through policies attached directly to the user or inherited through IAM groups.
+      - IAM Roles: Have permission policies attached to them that define what actions the role can perform. These permissions become effective when a trusted entity assumes the role.
     - Security Model
-      - IAM Users: Higher risk because static keys can leak, be stolen, or be forgotten in code repositories.
-      - IAM Roles: More secure by default thanks to short‑lived credentials, MFA‑protected assumption, and better auditability.
+      - IAM Users: Long-lived credentials increase the risk of credential exposure, theft, or accidental disclosure, particularly when access keys are stored in application code or repositories.
+      - IAM Roles: Generally provide a more secure approach through short-lived credentials, reducing the risks associated with long-lived credentials. MFA can also be required when assuming roles.
     - Trust Relationships
-      - IAM Users: Do not use trust policies — they authenticate with their own credentials.
-      - IAM Roles: Use trust policies to define who is allowed to assume the role (users, services, accounts).
+      - IAM Users: Do not have trust policies. They authenticate using their own credentials.
+      - IAM Roles: Use trust policies (also called trust relationships) to define which principals are allowed to assume the role, such as IAM users, AWS services, or principals from other AWS accounts.
     - Audit & Traceability
-      - IAM Users: Actions are logged under the user’s identity.
+      - IAM Users: CloudTrail records API activity under the IAM user's identity.
       - IAM Roles: Actions are logged under the role, but CloudTrail shows who assumed the role, improving accountability.
   
   - **AWS Organizations**
