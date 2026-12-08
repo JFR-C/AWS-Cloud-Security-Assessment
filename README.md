@@ -18,7 +18,7 @@ Technical notes, list of tools, scripts and commands that are useful for assessi
 ### II. AWS Security Audit  
 2.1. [AWS security assessment checklist (governance and technical levels)](#21-aws-security-assessment-checklist-governance-and-technical-levels)  
 2.2. [Assess the security configuration of an AWS cloud environment using AWS security reports](#22-assess-the-security-configuration-of-an-aws-cloud-environment-using-aws-security-reports)  
-2.3. [Assess the security configuration of an AWS cloud environment using 3rd party audit tools](#23-assess-the-security-configuration-of-an-aws--cloud-environment-using-3rd-party-audit-tools)  
+2.3. [Assess the security configuration of an AWS cloud environment using 3rd party audit tools](#23-assess-the-security-configuration-of-an-aws-cloud-environment-using-3rd-party-audit-tools)  
      --- Tools: CloudSuite, Prowler, CloudSploit, Cloudsplaining  
 2.4. [Check for known privesc attack vectors in AWS](#24-check-for-known-privesc-attack-vectors-in-aws)  
      --- Discover privilege escalation paths across 10+ AWS services with the tool 'Heimdall'  
@@ -104,10 +104,11 @@ These models differ in how much control the customer retains versus how much AWS
 
 | AWS Service | Primary Purpose | Key Features | Remember |
 |---|---|---|---|
-| **AWS Config** | Track and evaluate AWS resource configurations. It notably evaluates your actual AWS resource configurations against defined security policies and provides evidence of compliance over time | Configuration history, change tracking, compliance rules, automated remediation | What changed? |
-| **AWS Trusted Advisor** | Provide AWS best-practice recommendations. It notably checks your AWS environment against AWS security best practices (34 security checks) and provides recommendations | Cost optimization, security, performance, fault tolerance, service limits | What can improve? |
-| **Amazon Inspector** | Identify software vulnerabilities and unintended network exposure | CVE detection, EC2 scanning, container image scanning, Lambda vulnerability assessment | What is vulnerable? |
-| **AWS Security Hub** |  Centralize, correlate, prioritize, and manage security findings across your AWS environment | Security posture management, findings aggregation, security standards, risk prioritization | What is my security posture? |
+| **AWS Config** | Track and evaluate AWS resource configurations against defined security policies and provide evidence of compliance over time. | Configuration history, change tracking, compliance rules, automated remediation. | What changed? |
+| **AWS Trusted Advisor** | Provide AWS best-practice recommendations and identify opportunities to improve security and operational efficiency. | Cost optimization, security checks, performance, fault tolerance, service limits. | What can improve? |
+| **Amazon Inspector** | Identify software vulnerabilities and unintended network exposure across AWS workloads. | CVE detection, EC2 scanning, container image scanning, Lambda vulnerability assessment. | What is vulnerable? |
+| **AWS IAM Access Analyzer** | Identify unintended access to AWS resources, excessive permissions, and unused IAM access to help enforce least-privilege access. | External access analysis, public access detection, unused access analysis, IAM policy validation, policy generation. | Who has access, and should they? |
+| **AWS Security Hub** | Centralize, correlate, prioritize, and manage security findings across your AWS environment. | Security posture management, findings aggregation, security standards, risk prioritization. | What is my security posture? |
 
 ────────────────────────────────
 
@@ -699,8 +700,10 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
   - Security Hub CSPM findings and compliance dashboard = No paid support plan required
   - Viewing Security Hub CSPM findings inside Trusted Advisor = Business Support+, Enterprise Support or Unified Operations
 
-- **AWS Foundational Security Best Practices** - **Account, API, infrastructure, logging and compute security**
-
+  
+- **AWS Foundational Security Best Practices**
+  - **Account, API, infrastructure, logging and compute security**
+  
      | Security domain | Control ID | AWS security best practice |
      |---|---|---|
      | Account | Account.1 | Security contact information should be provided for an AWS account |
@@ -784,9 +787,10 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
      | DynamoDB | DynamoDB.3 | DynamoDB Accelerator clusters should be encrypted at rest |
      | DynamoDB | DynamoDB.6 | DynamoDB tables should have deletion protection enabled |
      | DynamoDB | DynamoDB.7 | DynamoDB Accelerator clusters should be encrypted in transit |
-
-- **AWS Foundational Security Best Practices** - **EC2, network, containers, storage and database security**
-
+  
+- **AWS Foundational Security Best Practices**
+  - **EC2, network, containers, storage and database security**
+    
      | Security domain | Control ID | AWS security best practice |
      |---|---|---|
      | EC2 | EC2.1 | Amazon EBS snapshots should not be configured to be publicly restorable |
@@ -895,9 +899,10 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
      | FSx | FSx.5 | FSx for Windows File Server file systems should be configured for Multi-AZ deployment |
      | Glue | Glue.3 | AWS Glue machine learning transforms should be encrypted at rest |
      | Glue | Glue.4 | AWS Glue Spark jobs should run on supported versions of AWS Glue |
-
-- **AWS Foundational Security Best Practices** - **Identity, threat detection, encryption, databases, data protection and application security**
-
+  
+- **AWS Foundational Security Best Practices**
+  - **Identity, threat detection, encryption, databases, data protection and application security**
+  
      | Security domain | Trusted Security Control ID | What it checks / security objective |
      |---|---|---|
      | GuardDuty | GuardDuty.1 | GuardDuty should be enabled |
@@ -1082,6 +1087,7 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
      | WorkSpaces | WorkSpaces.1 | WorkSpaces user volumes should be encrypted at rest |
      | WorkSpaces | WorkSpaces.2 | WorkSpaces root volumes should be encrypted at rest |
 
+  
 ##### 2.2.2 AWS TRUSTED ADVISOR - SECURITY CHECKS
   
 - Complementary tool for security health checks and AWS best-practice recommendations.
@@ -1164,7 +1170,7 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
 
 - Amazon Inspector continuously assesses supported workloads for vulnerabilities and exposure risks.
   - It primarily evaluates:
-    - EC2 instances.
+    - EC2 instances and images.
     - Container images stored in Amazon ECR.
     - AWS Lambda functions.
   - Key features:
@@ -1173,6 +1179,57 @@ A comprehensive checklist for evaluating the security posture of an AWS account 
     - Evaluates network reachability for supported resources.
     - Prioritizes findings based on risk.
     - Provides continuous vulnerability assessments.
+
+- Use to AWS Inspector to identify vulnerabilities in your audit scope:
+  - Log in to the AWS Management Console.
+  - Search for Amazon Inspector.
+  - Open Amazon Inspector.
+  - Select Findings from the left navigation menu.
+  - Review the vulnerability findings. You can filter findings by:
+    - Severity: Critical, High, Medium, Low.
+    - Resource type: EC2, ECR, Lambda.
+    - CVE ID.
+    - AWS account.
+    - Finding status.
+
+
+##### 2.2.5 AWS IAM ACCESS ANALYZER
+
+- During an AWS security audit, IAM Access Analyzer can help to identify and investigate excessive or unintended access permissions.
+- It analyzes resource-based policies, IAM policies, and access permissions to identify potential security risks, such as:
+  - Unintended public access to AWS resources.
+  - Access granted to external AWS accounts.
+  - Overly permissive resource policies.
+  - Unused IAM permissions and roles.
+  - Potential violations of security and compliance requirements.
+  
+- IAM Access Analyzer's main features:
+  - External access analysis => Identifies resources accessible outside your AWS account.
+  - Unused access analysis => Identifies unused IAM roles, permissions, and credentials where supported.
+  - Policy validation => Detects policy errors and security best-practice violations.
+  - Policy generation => Helps generate IAM policies based on observed activity.
+  - Internal access analysis => Helps identify access paths within an organization or account.
+  
+- Follow these steps when conducting an AWS security audit.
+  - 1. Enable IAM Access Analyzer
+    - Open AWS Console.
+    - Search for IAM.
+    - Select Access Analyzer.
+    - Create an analyzer.
+    - Select your AWS account or AWS Organization as the zone of trust.
+  - 2. Review security findings
+    - Navigate to the Findings section and identify:
+    - Publicly accessible resources.
+    - External AWS account access.
+    - Unused IAM roles and permissions.
+    - Unintended resource sharing.
+  - 3. Investigate identified risks
+    - For each finding, check:
+    - Which resource is exposed?
+    - Which user, role, or external account has access?
+    - What permissions are granted?
+    - Is the access required for business operations?
+
 
 
 ────────────────────────────────
