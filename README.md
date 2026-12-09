@@ -112,6 +112,7 @@ These models differ in how much control the customer retains versus how much AWS
 | **AWS IAM Access Analyzer** | Identify unintended access to AWS resources, excessive permissions, and unused IAM access to help enforce least-privilege access. | External access analysis, public access detection, unused access analysis, IAM policy validation, policy generation. | Who has access, and should they? |
 | **Amazon Cognito** | Provide authentication, authorization, and user identity management for applications. | User pools (sign-up/sign-in), identity pools (temporary AWS credentials), MFA, social login, SAML/OIDC federation. | Who is the user, and how do they authenticate? |
 | **Amazon Macie** | Discover, classify, and protect sensitive data stored in Amazon S3. | Sensitive data discovery, machine learning, pattern matching, PII detection, S3 bucket security analysis. | Where is my sensitive data? |
+| **AWS CloudTrail** | Record and monitor account activity and API calls across AWS. | Event history, management events, data events, audit trails, integration with CloudWatch. | Who did what, and when? |
 | **Amazon GuardDuty** | Continuously monitor AWS accounts, workloads, and data sources to detect potential threats and malicious activity. | Threat intelligence, anomaly detection, machine learning, malware protection, CloudTrail events, VPC Flow Logs and DNS logs analysis. | Is there a threat? |
 | **Amazon Detective** | Investigate security findings and identify the root causes of suspicious activity across AWS resources. | Behavioral analysis, relationship graphs, security investigations, CloudTrail and VPC Flow Logs analysis, GuardDuty findings investigation. | What happened, and why? |
 | **AWS Shield** | Protect applications against Distributed Denial of Service (DDoS) attacks. | Shield Standard, Shield Advanced, DDoS detection and mitigation. | How do I protect against DDoS? |
@@ -121,7 +122,6 @@ These models differ in how much control the customer retains versus how much AWS
 | **AWS Secrets Manager** | Securely store, retrieve, and rotate secrets such as database credentials and API keys. | Secret encryption, automatic rotation, access control, integration with AWS services. | How do I protect secrets? |
 | **AWS KMS** | Create and manage cryptographic keys used to encrypt and decrypt data. | Customer managed keys, key policies, envelope encryption, automatic key rotation. | How do I manage encryption keys? |
 | **AWS Certificate Manager (ACM)** | Provision, manage, and deploy SSL/TLS certificates. | Certificate issuance, renewal, integration with CloudFront and Elastic Load Balancing. | How do I manage SSL/TLS certificates? |
-| **AWS CloudTrail** | Record and monitor account activity and API calls across AWS. | Event history, management events, data events, audit trails, integration with CloudWatch. | Who did what, and when? |
 | **AWS Audit Manager** | Continuously collect evidence to help assess compliance with regulatory and industry standards. | Automated evidence collection, assessments, audit reports, compliance frameworks. | Can I prove compliance? |
   
 ────────────────────────────────
