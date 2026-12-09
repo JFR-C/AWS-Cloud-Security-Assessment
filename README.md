@@ -2589,8 +2589,7 @@ Link - https://aws.amazon.com/pt/security/penetration-testing/
       + This can be done by abusing existing applications running on the host. By exploiting common vulnerabilities such as server side request forgery (SSRF) or XML external
         entity (XXE) flaws, an adversary can coerce an application running on the host to retrieve those IAM credentials.
         (http://169.254.169.254/latest/meta-data/iam/security-credentials/<xxx>)
-    + Find and exploit a critical vulnerability (e.g., webshell upload) on a Website hosted on a EC2 Windows or Linux VM  
-      then found AWS credentials hardcoded in a config file, a script, or log files stored on the EC2 VM  
+    + Find and exploit a critical vulnerability (e.g., webshell upload) on a Website hosted on a EC2 Windows or Linux VM then found AWS credentials hardcoded in a config file, a script, or log files stored on the EC2 VM  
     + Identify leaked AWS access keys in source code, repositories, and configuration files.
     + Identify AWS credentials stored in CI/CD pipelines or exposed on compromised developer workstations.
     + Identify credentials exposed through misconfigured applications.
@@ -2619,7 +2618,7 @@ Link - https://aws.amazon.com/pt/security/penetration-testing/
     + ...
     
   - **STEP 4 - Post-Exploitation**
-    > Objective: Assess the impact of the compromised AWS identity by identifying and safely exploiting security misconfigurations, excessive permissions, and vulnerabilities to demonstrate the potential risks, resource access, and business impact.
+    > Objective: Assess the impact of the compromised AWS identity by safely exploiting security misconfigurations, excessive permissions, and vulnerabilities to demonstrate the potential risks, resource access, and business impact.
     + Compute and infrastructure access
       + Abuse EC2 permissions to access instances and assess the sensitive information they host.
       + Abuse AWS Systems Manager (Send Command) to assess OS-level command execution capabilities on EC2 instances.
