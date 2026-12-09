@@ -5,8 +5,9 @@ Technical notes, list of tools, scripts and commands that are useful for assessi
 ## 📚 Table of Contents
 
 ### I. AWS Cloud Essentials - Reminder  
-1.1 [Introduction](#11-INTRODUCTION)  
-1.2 [Main AWS services across IaaS, PaaS, and SaaS](#12-main-aws-services-across-iaas-paas-and-saas)  
+1.0 [Introduction](#10-INTRODUCTION)  
+1.1 [Main AWS services across IaaS, PaaS, and SaaS](#11-main-aws-services-across-iaas-paas-and-saas)  
+1.2 [AWS security services](#12-AWS-Security-Services)  
 1.3 [AWS security best practices](#13-AWS-Security-Best-Practices)  
 1.4 [Key AWS Identity Concepts: Root User, IAM Users, Groups, Roles, and Organizations](#14-key-aws-identity-concepts-root-user-iam-users-roles-groups-and-organizations)  
 1.5 [Cloud‑Native Application Protection Platforms (CNAPP)](#15-cloudnative-application-protection-platforms-cnapp)  
@@ -35,7 +36,7 @@ Technical notes, list of tools, scripts and commands that are useful for assessi
 
 ### I. AWS Cloud Essentials - Reminder
 
-#### 1.1. INTRODUCTION
+#### 1.0. INTRODUCTION
 
 - AWS provides cloud computing i.e. on-demand delivery of technology services through the Internet with pay-as-you-go pricing.
 The AWS Cloud encompasses a broad set of global cloud-based products that includes compute, storage, databases, analytics, networking, mobile, developer tools, management tools, IoT, security, and enterprise applications: on-demand, available in seconds, with pay-as-you-go pricing.
@@ -45,7 +46,7 @@ These models differ in how much control the customer retains versus how much AWS
 
 ────────────────────────────────
 
-#### 1.2. MAIN AWS SERVICES ACROSS IAAS, PaaS, AND SaaS
+#### 1.1. MAIN AWS SERVICES ACROSS IAAS, PaaS, AND SaaS
 
 **Infrastructure as a Service (IaaS)**
 
@@ -100,16 +101,29 @@ These models differ in how much control the customer retains versus how much AWS
   | Amazon GuardDuty | A fully managed threat detection service that continuously monitors for malicious activity. |
   | ... | ... |
 
-**Focus on security**
+#### 1.2. AWS SECURITY SERVICES
 
 | AWS Service | Primary Purpose | Key Features | Remember |
 |---|---|---|---|
+| **AWS Security Hub** | Centralize, correlate, prioritize, and manage security findings across your AWS environment. | Security posture management, findings aggregation, security standards, risk prioritization. | What is my security posture? |
 | **AWS Config** | Track and evaluate AWS resource configurations against defined security policies and provide evidence of compliance over time. | Configuration history, change tracking, compliance rules, automated remediation. | What changed? |
 | **AWS Trusted Advisor** | Provide AWS best-practice recommendations and identify opportunities to improve security and operational efficiency. | Cost optimization, security checks, performance, fault tolerance, service limits. | What can improve? |
 | **Amazon Inspector** | Identify software vulnerabilities and unintended network exposure across AWS workloads. | CVE detection, EC2 scanning, container image scanning, Lambda vulnerability assessment. | What is vulnerable? |
 | **AWS IAM Access Analyzer** | Identify unintended access to AWS resources, excessive permissions, and unused IAM access to help enforce least-privilege access. | External access analysis, public access detection, unused access analysis, IAM policy validation, policy generation. | Who has access, and should they? |
-| **AWS Security Hub** | Centralize, correlate, prioritize, and manage security findings across your AWS environment. | Security posture management, findings aggregation, security standards, risk prioritization. | What is my security posture? |
-
+| **Amazon Cognito** | Provide authentication, authorization, and user identity management for applications. | User pools, identity pools, social identity providers, MFA, federation. | How do users authenticate? |
+| **Amazon Macie** | Discover, classify, and protect sensitive data stored in Amazon S3. | Sensitive data discovery, machine learning, pattern matching, PII detection, S3 bucket security analysis. | Where is my sensitive data? |
+| **Amazon GuardDuty** | Continuously monitor AWS accounts, workloads, and data sources to detect potential threats and malicious activity. | Threat intelligence, anomaly detection, machine learning, malware protection, CloudTrail events, VPC Flow Logs and DNS logs analysis. | Is there a threat? |
+| **Amazon Detective** | Investigate security findings and identify the root causes of suspicious activity across AWS resources. | Behavioral analysis, relationship graphs, security investigations, CloudTrail and VPC Flow Logs analysis, GuardDuty findings investigation. | What happened, and why? |
+| **AWS Shield** | Protect applications against Distributed Denial of Service (DDoS) attacks. | Shield Standard, Shield Advanced, DDoS detection and mitigation. | How do I protect against DDoS? |
+| **AWS WAF** | Protect web applications against common web exploits and malicious HTTP/HTTPS requests. | Web ACLs, IP filtering, rate-based rules, SQL injection and XSS protection. | How do I filter web traffic? |
+| **AWS Firewall Manager** | Centrally manage and enforce firewall and security policies across multiple AWS accounts. | Centralized security policies, AWS WAF management, Shield Advanced policies, security group management. | How do I manage firewalls centrally? |
+| **AWS Network Firewall** | Protect VPC network traffic with managed network firewall capabilities. | Stateful and stateless inspection, traffic filtering, intrusion prevention, domain-based filtering. | How do I inspect network traffic? |
+| **AWS Secrets Manager** | Securely store, retrieve, and rotate secrets such as database credentials and API keys. | Secret encryption, automatic rotation, access control, integration with AWS services. | How do I protect secrets? |
+| **AWS KMS** | Create and manage cryptographic keys used to encrypt and decrypt data. | Customer managed keys, key policies, envelope encryption, automatic key rotation. | How do I manage encryption keys? |
+| **AWS Certificate Manager (ACM)** | Provision, manage, and deploy SSL/TLS certificates. | Certificate issuance, renewal, integration with CloudFront and Elastic Load Balancing. | How do I manage SSL/TLS certificates? |
+| **AWS CloudTrail** | Record and monitor account activity and API calls across AWS. | Event history, management events, data events, audit trails, integration with CloudWatch. | Who did what, and when? |
+| **AWS Audit Manager** | Continuously collect evidence to help assess compliance with regulatory and industry standards. | Automated evidence collection, assessments, audit reports, compliance frameworks. | Can I prove compliance? |
+  
 ────────────────────────────────
 
 #### 1.3. AWS SECURITY BEST PRACTICES
