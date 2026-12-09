@@ -20,11 +20,9 @@ Technical notes, list of tools, scripts and commands that are useful for assessi
 2.1. [AWS security assessment checklist (governance and technical levels)](#21-aws-security-assessment-checklist-governance-and-technical-levels)  
 2.2. [Assess the security posture of an AWS cloud environment using AWS security reports](#22-assess-the-security-posture-of-an-aws-cloud-environment-using-aws-security-reports)  
 2.3. [Assess the security posture of an AWS cloud environment using 3rd party audit tools](#23-assess-the-security-posture-of-an-aws-cloud-environment-using-3rd-party-audit-tools)  
-     --- Tools: CloudSuite, Prowler, CloudSploit, Cloudsplaining  
+     <i/>--- Tools: CloudSuite, Prowler, CloudSploit, Cloudsplaining  </i>  
 2.4. [Check for known privesc attack vectors in AWS](#24-check-for-known-privesc-attack-vectors-in-aws)  
-     --- Discover privilege escalation paths across 10+ AWS services with the tool 'Heimdall'  
-     --- Discover privilege escalation paths with the tool 'CloudPEASS'  
-     --- Examples of known privesc attack vectors in AWS (IAM, Lambda, Glue, CodeStar)  
+     <i/>--- Tools: Heimdall, CloudPEASS  </i>  
 
 ### III. AWS Penetration Testing  
 3.1. [AWS customer support and service policy for penetration testing](#31-aws-customer-support-and-service-policy-for-penetration-testing)  
